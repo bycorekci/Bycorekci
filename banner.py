@@ -352,12 +352,29 @@ def make_button(kind, label):
     m = t.max(axis=2) > 0; b[m] = t[m]; a |= m
     return b.astype(np.uint8), a
 
+# One asset for every theme: a single mid grey that reads on white and on #0d1117,
+# tone carried by 1-bit ordered dither, everything else GIF/PNG-transparent.
+INKN = (120, 126, 135)        # ~4.3:1 on white, ~4.4:1 on GitHub dark
+
+def save_gif_neutral(frames, base, h, scale=SCALE):
+    pal = list(INKN) + [255, 0, 255] * 255                       # 0 = ink, 1 = transparent
+    out = []
+    for f in frames:
+        i = f.max(axis=2).astype(float) / 255
+        H_, W_ = i.shape
+        thr = BAYER[np.arange(H_)[:, None] % 4, np.arange(W_)[None, :] % 4]
+        on = (i > 0.4) | ((i > thr) & (i > 0.05))
+        q = np.where(on, 0, 1).astype(np.uint8)
+        im = Image.fromarray(q, "P"); im.putpalette(pal)
+        out.append(im.resize((W_ * scale, H_ * scale), Image.NEAREST))
+    out[0].save(f"{base}.gif", save_all=True, append_images=out[1:], duration=DELAY,
+                loop=0, optimize=False, disposal=2, transparency=1)
+
 if __name__ == "__main__":
     for kind, label in BUTTONS:
         arr, alpha = make_button(kind, label)
-        for mode in THEMES:
-            rgba = np.dstack([themed(arr, mode), (alpha * 255).astype(np.uint8)])
-            Image.fromarray(rgba, "RGBA").save(f"btn-{kind}-{mode}.png")
-    save_gif([render_header(t) for t in range(N)], "hdr", HH, scale=1)
-    save_gif([render_footer(t) for t in range(FN)], "footer", FH)
+        rgba = np.zeros(alpha.shape + (4,), np.uint8); rgba[alpha] = INKN + (255,)
+        Image.fromarray(rgba, "RGBA").save(f"b-{kind}.png")
+    save_gif_neutral([render_header(t) for t in range(N)], "head", HH, scale=1)
+    save_gif_neutral([render_footer(t) for t in range(FN)], "foot", FH)
     print(f"header {N} frames {N*DELAY/1000:.1f}s, footer {FN} frames {FN*DELAY/1000:.1f}s")
