@@ -1,8 +1,9 @@
 """Pixel-art GitHub profile: header.gif + footer.gif + link buttons (monochrome, VEFK neutrals).
 Renders at a low logical resolution, upscales with nearest-neighbour -> crisp pixels.
-Run:  python banner.py
+Run:  python banner.py           (bycorekci profile)
+      python banner.py vefkhq    (VefkHQ organization profile)
 """
-import math, re
+import math, re, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -10,7 +11,13 @@ from PIL import Image, ImageDraw, ImageFilter
 W, SCALE = 414, 2                    # logical width, output width 828
 PAD = 2                               # header content inset (aligns with README text column)
 DELAY = 40                            # ms per frame
-TITLES = ["PRINCIPAL VISUAL DESIGNER", "PRODUCT DEVELOPER"]
+SETS = {
+    "bycorekci": (["FOUNDER, VEFK", "BRAND AND PRODUCT DESIGNER", "BUILDING VEFKIT IN THE OPEN"],
+                  [("linkedin", "LINKEDIN"), ("behance", "BEHANCE"), ("contra", "CONTRA"), ("vefk", "VEFKMEDIA.COM")]),
+    "vefkhq": (["VEFK HQ", "THE SOFTWARE ARM OF VEFK", "OPEN SOURCE, SMALL ON PURPOSE"],
+               [("npm", "NPM"), ("linkedin", "LINKEDIN"), ("vefk", "VEFKMEDIA.COM")]),
+}
+TITLES, BUTTONS = SETS[sys.argv[1] if len(sys.argv) > 1 else "bycorekci"]
 
 def hx(h): h = h.lstrip("#"); return np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], float)
 INK, COAL, ASH = hx("000000"), hx("141414"), hx("2E2E2E")
@@ -317,6 +324,25 @@ BEHANCE_ICON = ["1110001111",
                 "1001010000",
                 "1110001111"]
 
+LINKEDIN_ICON = ["110000000",
+                 "110000000",
+                 "000000000",
+                 "110111110",
+                 "110110011",
+                 "110110011",
+                 "110110011",
+                 "110110011"]
+
+NPM_ICON = ["111111111",
+            "111111111",
+            "110000011",
+            "110000011",
+            "110001011",
+            "110001011",
+            "110001011",
+            "110001011",
+            "111111111"]
+
 CONTRA_TOP = ["....#.#....",
               "....#.#....",
               "...##.##...",
@@ -329,11 +355,11 @@ def contra_icon():
 def icon_mask(kind):
     """Icon at screen resolution: pixel-art icons as 2x2 blocks, the VEFK seal with 1-px detail."""
     if kind == "behance": m = np.array([[ch == "1" for ch in r] for r in BEHANCE_ICON])
+    elif kind == "linkedin": m = np.array([[ch == "1" for ch in r] for r in LINKEDIN_ICON])
+    elif kind == "npm": m = np.array([[ch == "1" for ch in r] for r in NPM_ICON])
     elif kind == "contra": m = np.array([[ch == "#" for ch in r] for r in contra_icon()])
     else: return seal_mask(0.09375)[0]                            # VEFK Seal C, 20 x 21 screen px
     return np.kron(m, np.ones((SCALE, SCALE), bool))
-
-BUTTONS = [("behance", "BEHANCE"), ("contra", "CONTRA"), ("vefk", "VEFKMEDIA.COM")]
 
 def make_button(kind, label):
     """Returns (intensity, alpha) at screen resolution. Transparent fill, thin outline, icon + label."""
