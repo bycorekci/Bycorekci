@@ -9,7 +9,7 @@ Most weeks are split in two. In the studio I build identity systems, websites an
 <samp>founder&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.vefkmedia.com/studio">VEFK Studio</a> · <a href="https://github.com/VefkHQ">VEFK HQ</a> · Records · Media</samp><br>
 <samp>co-founder&nbsp;&nbsp;3ON, the team behind <a href="https://krahaso.net">krahaso.net</a>, price comparison for Albania</samp><br>
 <samp>building&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/VefkHQ/vefkit">vefkit</a>, a CLI that keeps secrets out of your AI session archive</samp><br>
-<samp>upstream&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/search?q=author%3Abycorekci+type%3Apr+is%3Amerged+-org%3AVefkHQ&type=pullrequests">120+ merged PRs</a> in 40+ projects, incl. Nextcloud, OpenCTI, Weblate, Lucide</samp><br>
+<samp>upstream&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/search?q=author%3Abycorekci+type%3Apr+is%3Amerged+-org%3AVefkHQ&type=pullrequests">120+ merged PRs</a> in 40+ projects, like Nextcloud, OpenCTI, Lucide</samp><br>
 <samp>before&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Senior Designer at Darkex · Creative Director at Sentez Media</samp><br>
 <samp>hours&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EU &amp; US-East</samp>
 
