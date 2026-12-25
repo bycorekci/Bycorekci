@@ -2,7 +2,7 @@
 
 <samp><b>TUNAHAN COREKCI</b>&nbsp;&nbsp;|&nbsp;&nbsp;Founder of VEFK</samp>
 
-I'm a brand and product designer who also ships the software. After about ten years in design, marketing and production, I started [VEFK](https://www.vefkmedia.com) in November 2026: one company in Istanbul and Tirana for brand work, software, music and podcasts.
+I'm a brand and product designer who also ships the software. After about ten years in design, marketing and production, I started [VEFK](https://www.vefkmedia.com) in 2025: one company in Istanbul and Tirana for brand work, software, music and podcasts.
 
 Most weeks are split in two. In the studio I build identity systems, websites and product UI for clients. At [VEFK HQ](https://github.com/VefkHQ) we build the tools that work needs, and open-source the ones other people can use.
 
